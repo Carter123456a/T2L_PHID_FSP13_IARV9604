@@ -1,0 +1,15 @@
+C:\iar\ewarm-9.60.4\arm\bin\armPROC.dll
+
+ C:\iar\ewarm-9.60.4\arm\bin\armJET.dll
+
+ "E:\00_PC_DeskTop\customer board\yingke\iccarm\Debug\Exe\RZT2L_RSK_usb_pcdc_Rev100.out"
+
+ --plugin=C:\iar\ewarm-9.60.4\arm\bin\armLibSupportUniversal.dll
+
+ --device_macro=C:\iar\ewarm-9.60.4\arm/config/debugger/Renesas/RZT2L.dmac
+
+ --flash_loader=C:\iar\ewarm-9.60.4\arm/config/flashloader/Renesas/FlashRSK_RZT2L.board
+
+ 
+
+

@@ -1,4 +1,4 @@
---board_file=C:\iar\ewarm-9.60.4\arm/config/flashloader/Renesas/FlashRSK_RZT2L.board
+"--board_file=E:\00_PC_DeskTop\customer board\yingke\iccarm\Flashloader_AT\RZT2L_SerialFlash_AT25SF128.board"
 
 --endian=little
 
@@ -31,6 +31,8 @@ C:\iar\ewarm-9.60.4\arm\config\debugger\Renesas\R9A07G074M04.ddf
 --jet_power_from_probe=leave_on
 
 --drv_interface=SWD
+
+--drv_default_breakpoint=1
 
 --jet_board_cfg=C:\iar\ewarm-9.60.4\arm/config/debugger/Renesas/RZT2L.ProbeConfig
 

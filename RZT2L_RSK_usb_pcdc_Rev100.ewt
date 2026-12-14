@@ -3319,6 +3319,9 @@
                 <name>$PROJ_DIR$\rzt\fsp\src\r_usb_basic\src\driver\r_usb_pdriver.c</name>
             </file>
             <file>
+                <name>$PROJ_DIR$\rzt\fsp\src\r_usb_phid\src\r_usb_phid_driver.c</name>
+            </file>
+            <file>
                 <name>$PROJ_DIR$\rzt\fsp\src\r_usb_basic\src\driver\r_usb_pintfifo.c</name>
             </file>
             <file>
@@ -3400,19 +3403,19 @@
         <group>
             <name>Program Entry</name>
             <file>
+                <name>$PROJ_DIR$\src\common_utils.h</name>
+            </file>
+            <file>
                 <name>$PROJ_DIR$\src\hal_entry.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_apl.h</name>
+                <name>$PROJ_DIR$\src\r_usb_phid_descriptor.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_apl_config.h</name>
+                <name>$PROJ_DIR$\src\usb_phid_application.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_descriptor.c</name>
-            </file>
-            <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_echo_apl.c</name>
+                <name>$PROJ_DIR$\src\usb_phid_application.h</name>
             </file>
         </group>
     </group>

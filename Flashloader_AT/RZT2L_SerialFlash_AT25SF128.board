@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<flash_board>
+  <pass>
+    <loader>$PROJ_DIR$\flashloader_AT\RZT2L_SerialFlash_AT25SF128.flash</loader>
+    <range>CODE 0x60000000 0x607fffff</range>
+    <rel_offset>0x0</rel_offset>
+  </pass>
+</flash_board>
+
+

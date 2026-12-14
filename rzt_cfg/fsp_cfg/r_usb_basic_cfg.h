@@ -12,12 +12,12 @@
             #if (FSP_NOT_DEFINED != FSP_NOT_DEFINED)
             #define USB_CFG_HMSC_USE
             #endif
-            #if (1 != FSP_NOT_DEFINED)
-            #define USB_CFG_PCDC_USE
-            #endif
-            #if (FSP_NOT_DEFINED != FSP_NOT_DEFINED)
+           #if (FSP_NOT_DEFINED != FSP_NOT_DEFINED)
+#define USB_CFG_PCDC_USE
+#endif
+#if (1 != FSP_NOT_DEFINED)
             #define USB_CFG_PHID_USE
-            #endif
+#endif
             #if (FSP_NOT_DEFINED != FSP_NOT_DEFINED)
             #define USB_CFG_PMSC_USE
             #endif

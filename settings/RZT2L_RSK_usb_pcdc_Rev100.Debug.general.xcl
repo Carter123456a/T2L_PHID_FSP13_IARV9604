@@ -8,7 +8,7 @@ C:\iar\ewarm-9.60.4\arm\bin\armPROC.dll
 
  --device_macro=C:\iar\ewarm-9.60.4\arm/config/debugger/Renesas/RZT2L.dmac
 
- --flash_loader=C:\iar\ewarm-9.60.4\arm/config/flashloader/Renesas/FlashRSK_RZT2L.board
+ "--flash_loader=E:\00_PC_DeskTop\customer board\yingke\iccarm\Flashloader_AT\RZT2L_SerialFlash_AT25SF128.board"
 
  
 

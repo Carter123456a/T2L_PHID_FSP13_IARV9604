@@ -216,10 +216,10 @@
         </group>
         <group name="Program Entry">
             <path>src/hal_entry.c</path>
-            <path>src/r_usb_pcdc_apl.h</path>
-            <path>src/r_usb_pcdc_apl_config.h</path>
-            <path>src/r_usb_pcdc_descriptor.c</path>
-            <path>src/r_usb_pcdc_echo_apl.c</path>
+            <path>src/r_usb_phid_descriptor.c</path>
+            <path>src/usb_phid_application.c</path>
+            <path>src/usb_phid_application.h</path>
+            <path>src/common_utils.h</path>
         </group>
     </files>
 </iarProjectConnection>

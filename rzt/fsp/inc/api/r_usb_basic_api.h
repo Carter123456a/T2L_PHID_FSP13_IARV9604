@@ -129,6 +129,12 @@ FSP_HEADER
 #define USB_EP15                   (0xFU)    ///< End Point Number15
 
 /* Descriptor type  Define */
+/* Endpoint Direction */
+#define USB_EP_DIR                 (0x0080U) ///< b7: Endpoint Direction
+#define USB_EP_DIR_IN              (0x0080U) ///< b7: Endpoint Direction In
+#define USB_EP_DIR_OUT             (0x0000U) ///< b7: Endpoint Direction Out
+
+/* Descriptor type  Define */
 #define USB_DT_DEVICE              (0x01U)   ///< Device Descriptor
 #define USB_DT_CONFIGURATION       (0x02U)   ///< Configuration Descriptor
 #define USB_DT_STRING              (0x03U)   ///< String Descriptor
@@ -356,11 +362,12 @@ typedef struct st_usb_event_info
     const transfer_instance_t * p_transfer_rx;  ///< Receive context
 } usb_event_info_t;
 
+typedef usb_event_info_t usb_callback_args_t;
 #if (BSP_CFG_RTOS == 2)
 typedef TaskHandle_t usb_hdl_t;
 typedef void         (usb_callback_t)(usb_event_info_t *, usb_hdl_t, usb_onoff_t);
 #else                                  /* #if (BSP_CFG_RTOS == 2) */
-typedef void (usb_callback_t)(void *);
+typedef void (usb_callback_t)(usb_callback_args_t *);
 #endif /* #if (BSP_CFG_RTOS == 2) */
 
 typedef struct st_usb_cfg
@@ -611,6 +618,16 @@ typedef struct st_usb_api
      * @param[in]     p_api_ctrl  USB control structure.
      */
     fsp_err_t (* remoteWakeup)(usb_ctrl_t * const p_api_ctrl);
+    
+        /** Set callback memory to USB driver.
+         * @par Implemented as
+         * - @ref R_USB_CallbackMemorySet()
+         *
+         * @param[in]     p_api_ctrl  USB control structure.
+         * @param[in]     p_callback_memory  Pointer to store USB event information.
+         */
+    fsp_err_t (* callbackMemorySet)(usb_ctrl_t * const p_api_ctrl, usb_callback_args_t * p_callback_memory);
+
 
     /** This API gets the module number.
      * @par Implemented as

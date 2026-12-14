@@ -6,7 +6,7 @@
 #include "common_data.h"
 #include "r_usb_basic.h"
 #include "r_usb_basic_api.h"
-#include "r_usb_pcdc_api.h"
+#include "r_usb_phid_api.h"
 FSP_HEADER
 /* Basic on USB Instance. */
 extern const usb_instance_t g_basic;
@@ -18,7 +18,9 @@ extern const usb_cfg_t g_basic_cfg;
 #ifndef NULL
 void NULL(usb_event_info_t *, usb_hdl_t, usb_onoff_t);
 #endif
-/** CDC Driver on USB Instance. */
+/** PHID Driver on USB Instance. */
+
+extern void usb_apl_callback(usb_callback_args_t * p_event);
 void hal_entry(void);
 void g_hal_init(void);
 FSP_FOOTER

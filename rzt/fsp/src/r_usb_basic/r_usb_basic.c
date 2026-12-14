@@ -139,7 +139,14 @@ uint8_t g_usb_resume_ing[USB_NUM_USBIP] =
 /***********************************************************************************************************************
  * Private global variables
  **********************************************************************************************************************/
-
+usb_callback_t      * g_usb_apl_callback[USB_NUM_USBIP];
+usb_callback_args_t * g_usb_apl_callback_memory[USB_NUM_USBIP] =
+{
+    NULL,
+#if 2 == USB_NUM_USBIP
+    NULL,
+#endif                                 /* 2 == USB_NUM_USBIP */
+};
 /** Version data structure used by error logger macro. */
 #if BSP_CFG_ERROR_LOG != 0
 const char g_module_name[] = "r_usb";
@@ -182,6 +189,7 @@ const usb_api_t g_usb_on_usb =
     .periControlDataSet   = R_USB_PeriControlDataSet,
     .periControlStatusSet = R_USB_PeriControlStatusSet,
     .remoteWakeup         = R_USB_RemoteWakeup,
+        .callbackMemorySet    = R_USB_CallbackMemorySet,
     .moduleNumberGet      = R_USB_ModuleNumberGet,
     .classTypeGet         = R_USB_ClassTypeGet,
     .deviceAddressGet     = R_USB_DeviceAddressGet,
@@ -286,10 +294,16 @@ fsp_err_t R_USB_Callback (usb_callback_t * p_callback)
     g_usb_apl_callback[0] = p_callback;
     err = FSP_SUCCESS;
 #else /* (BSP_CFG_RTOS == 2) */
-    FSP_PARAMETER_NOT_USED(*p_callback);
-    err = FSP_ERR_USB_FAILED;
+    // FSP_PARAMETER_NOT_USED(*p_callback);
+    // err = FSP_ERR_USB_FAILED;
+
+    g_usb_apl_callback[0] = p_callback;
+#if USB_NUM_USBIP == 2
+    g_usb_apl_callback[1] = g_usb_apl_callback[0];
+#endif
+
 #endif                                 /* (BSP_CFG_RTOS == 2) */
-    return err;
+    return FSP_SUCCESS;
 } /* End of function R_USB_Callback() */
 
 /**************************************************************************//**
@@ -327,6 +341,7 @@ fsp_err_t R_USB_Open (usb_ctrl_t * const p_api_ctrl, usb_cfg_t const * const p_c
     p_ctrl->module_number = p_cfg->module_number;
     p_ctrl->type          = (usb_class_t) (p_cfg->type & USB_VALUE_7FH);
     p_ctrl->p_context     = (void *) p_cfg->p_context;
+      g_usb_apl_callback[p_ctrl->module_number] = p_cfg->p_usb_apl_callback;
 #if (BSP_CFG_RTOS == 2)
     g_usb_apl_callback[p_ctrl->module_number] = p_cfg->p_usb_apl_callback;
 #endif
@@ -2536,7 +2551,30 @@ fsp_err_t R_USB_RemoteWakeup (usb_ctrl_t * const p_api_ctrl)
 
     return ret_code;
 }
+fsp_err_t R_USB_CallbackMemorySet (usb_ctrl_t * const p_api_ctrl, usb_callback_args_t * p_callback_memory)
+{
+    fsp_err_t err = FSP_ERR_USB_FAILED;
 
+#if USB_CFG_PARAM_CHECKING_ENABLE
+    FSP_ASSERT(p_api_ctrl)
+    FSP_ASSERT(p_callback_memory)
+#endif                                 /* USB_CFG_PARAM_CHECKING_ENABLE */
+
+#if (BSP_CFG_RTOS == 0)
+    usb_instance_ctrl_t * p_ctrl = (usb_instance_ctrl_t *) p_api_ctrl;
+
+    if (USB_MODE_PERI == g_usb_usbmode[p_ctrl->module_number])
+    {
+        g_usb_apl_callback_memory[p_ctrl->module_number] = p_callback_memory;
+        err = FSP_SUCCESS;
+    }
+
+#else                                  /* (BSP_CFG_RTOS == 0) */
+    FSP_PARAMETER_NOT_USED(p_api_ctrl);
+    FSP_PARAMETER_NOT_USED(p_callback_memory);
+#endif  /* (BSP_CFG_RTOS == 0) */
+    return err;
+}
 /**************************************************************************//**
  * @brief This API gets the module number.
  *

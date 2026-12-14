@@ -10,7 +10,7 @@
     <option key="#RTOS#" value="_none"/>
     <option key="#pinconfiguration#" value="R9A07G074M04GBG.pincfg"/>
     <option key="#FSPVersion#" value="1.3.0"/>
-    <option key="#ConfigurationFragments#" value="Renesas##BSP##Board##rzt2l_rsk##ram_execution"/>
+    <option key="#ConfigurationFragments#" value="Renesas##BSP##Board##rzt2l_rsk##ram_execution|Renesas##BSP##Board##rzt2l_rsk##xspi0_x1_boot"/>
     <option key="#SELECTED_TOOLCHAIN#" value="iar.arm.toolchain"/>
   </generalSettings>
   <raBspConfiguration>
@@ -752,8 +752,6 @@
       <configSetting altId="p17_4.gpio_mode.gpio_mode_peripheral" configurationId="p17_4.gpio_mode"/>
       <configSetting altId="p17_4.smt.smt.enable" configurationId="p17_4.smt"/>
       <configSetting altId="p17_4.sr.sr.fast" configurationId="p17_4.sr"/>
-      <configSetting altId="p17_5.usb_hs.usb_ovrcur" configurationId="p17_5"/>
-      <configSetting altId="p17_5.gpio_mode.gpio_mode_peripheral" configurationId="p17_5.gpio_mode"/>
       <configSetting altId="p17_6.output.low" configurationId="p17_6"/>
       <configSetting altId="p17_6.gpio_mode.gpio_mode_out.low" configurationId="p17_6.gpio_mode"/>
       <configSetting altId="p17_7.xspi1.xspi1_ckp" configurationId="p17_7"/>
@@ -805,8 +803,6 @@
       <configSetting altId="p22_2.dsmif1.mclk1" configurationId="p22_2"/>
       <configSetting altId="p22_2.gpio_speed.gpio_speed_middle" configurationId="p22_2.gpio_drivecapacity"/>
       <configSetting altId="p22_2.gpio_mode.gpio_mode_peripheral" configurationId="p22_2.gpio_mode"/>
-      <configSetting altId="p22_3.usb_hs.usb_vbusen" configurationId="p22_3"/>
-      <configSetting altId="p22_3.gpio_mode.gpio_mode_peripheral" configurationId="p22_3.gpio_mode"/>
       <configSetting altId="p23_7.ether_eth2.eth2_rxd0" configurationId="p23_7"/>
       <configSetting altId="p23_7.gpio_mode.gpio_mode_peripheral" configurationId="p23_7.gpio_mode"/>
       <configSetting altId="p24_0.ether_eth2.eth2_rxd1" configurationId="p24_0"/>
@@ -819,8 +815,6 @@
       <configSetting altId="sci0.rxd_miso0.p16_1" configurationId="sci0.rxd_miso0"/>
       <configSetting altId="sci0.txd_mosi0.p16_0" configurationId="sci0.txd_mosi0"/>
       <configSetting altId="usb_hs.mode.custom.free" configurationId="usb_hs.mode"/>
-      <configSetting altId="usb_hs.usb_ovrcur.p17_5" configurationId="usb_hs.usb_ovrcur"/>
-      <configSetting altId="usb_hs.usb_vbusen.p22_3" configurationId="usb_hs.usb_vbusen"/>
       <configSetting altId="usb_hs.usb_vbusin.p07_4" configurationId="usb_hs.usb_vbusin"/>
       <configSetting altId="xspi1.mode.custom_40_3.3v_41.free" configurationId="xspi1.mode"/>
       <configSetting altId="xspi1.xspi1_ckp.p17_7" configurationId="xspi1.xspi1_ckp"/>

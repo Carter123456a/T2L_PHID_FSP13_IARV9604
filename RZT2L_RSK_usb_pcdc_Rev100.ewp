@@ -36,11 +36,11 @@
                 </option>
                 <option>
                     <name>Input description</name>
-                    <state>フォーマッタの自動選択、マルチバイトサポートなし。</state>
+                    <state>Automatic choice of formatter, without multibyte support.</state>
                 </option>
                 <option>
                     <name>Output description</name>
-                    <state>フォーマッタの自動選択、マルチバイトサポートなし。</state>
+                    <state>Automatic choice of formatter, without multibyte support.</state>
                 </option>
                 <option>
                     <name>GOutputBinary</name>
@@ -62,7 +62,7 @@
                 </option>
                 <option>
                     <name>RTDescription</name>
-                    <state>C/C++ランタイムライブラリの通常の設定を使用します。ロケールインタフェースなし、Cロケール、ファイル記述子サポートなし、printf/scanfでのマルチバイト文字なし、strtodでの16進数浮動小数点数なし。</state>
+                    <state>A compact configuration of the C/C++14 runtime library. No locale interface, C locale, no file descriptor support, no multibytes in printf and scanf, and no hex floats in strtod.</state>
                 </option>
                 <option>
                     <name>OGProductVersion</name>
@@ -366,6 +366,7 @@
                     <state>$PROJ_DIR$/rzt_cfg/fsp_cfg/bsp</state>
                     <state>$PROJ_DIR$/rzt_gen</state>
                     <state>$PROJ_DIR$/src</state>
+                    <state>$PROJ_DIR$\rzt\fsp\src\r_usb_phid\src</state>
                 </option>
                 <option>
                     <name>CCStdIncCheck</name>
@@ -1137,6 +1138,11 @@
                     </buildAction>
                 </buildActions>
             </data>
+        </settings>
+        <settings>
+            <name>Coder</name>
+            <archiveVersion>0</archiveVersion>
+            <data />
         </settings>
     </configuration>
     <configuration>
@@ -2277,6 +2283,11 @@
                 </buildActions>
             </data>
         </settings>
+        <settings>
+            <name>Coder</name>
+            <archiveVersion>0</archiveVersion>
+            <data />
+        </settings>
     </configuration>
     <group>
         <name>Flex Software</name>
@@ -2670,6 +2681,9 @@
                 <name>$PROJ_DIR$\rzt\fsp\src\r_usb_basic\src\driver\r_usb_pdriver.c</name>
             </file>
             <file>
+                <name>$PROJ_DIR$\rzt\fsp\src\r_usb_phid\src\r_usb_phid_driver.c</name>
+            </file>
+            <file>
                 <name>$PROJ_DIR$\rzt\fsp\src\r_usb_basic\src\driver\r_usb_pintfifo.c</name>
             </file>
             <file>
@@ -2751,19 +2765,19 @@
         <group>
             <name>Program Entry</name>
             <file>
+                <name>$PROJ_DIR$\src\common_utils.h</name>
+            </file>
+            <file>
                 <name>$PROJ_DIR$\src\hal_entry.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_apl.h</name>
+                <name>$PROJ_DIR$\src\r_usb_phid_descriptor.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_apl_config.h</name>
+                <name>$PROJ_DIR$\src\usb_phid_application.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_descriptor.c</name>
-            </file>
-            <file>
-                <name>$PROJ_DIR$\src\r_usb_pcdc_echo_apl.c</name>
+                <name>$PROJ_DIR$\src\usb_phid_application.h</name>
             </file>
         </group>
     </group>
